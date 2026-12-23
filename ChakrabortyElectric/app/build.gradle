@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.chakraborty.electric"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.chakraborty.electric"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // A fixed key, so a newer APK installs over the old one and keeps your data.
+    signingConfigs {
+        debug {
+            storeFile file("app.keystore")
+            storePassword "chakraborty"
+            keyAlias "app"
+            keyPassword "chakraborty"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
